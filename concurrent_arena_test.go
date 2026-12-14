@@ -142,6 +142,9 @@ func TestConcurrentArenaWithTypes(t *testing.T) {
 	// Allocate using New function
 	ptr1 := Allocate[TestStruct](arena)
 	require.NotNil(t, ptr1)
+	require.Zero(t, ptr1.a)
+	require.Zero(t, ptr1.b)
+	require.Zero(t, ptr1.c)
 	expectedSize := unsafe.Sizeof(TestStruct{})
 	require.Equal(t, int(expectedSize), arena.Len())
 

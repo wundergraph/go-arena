@@ -501,7 +501,9 @@ func BenchmarkArenaBufferWrite(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		buf.Write(data)
+		if _, err := buf.Write(data); err != nil {
+			b.Fatal(err)
+		}
 		buf.Reset()
 	}
 }
@@ -510,14 +512,20 @@ func BenchmarkArenaBufferRead(b *testing.B) {
 	arena := NewMonotonicArena(WithInitialBufferCount(1), WithMinBufferSize(1024*1024))
 	buf := NewArenaBuffer(arena)
 	data := []byte("hello world")
-	_, _ = buf.Write(data)
+	if _, err := buf.Write(data); err != nil {
+		b.Fatal(err)
+	}
 
 	p := make([]byte, len(data))
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		buf.Read(p)
+		if _, err := buf.Read(p); err != nil {
+			b.Fatal(err)
+		}
 		buf.Reset()
-		_, _ = buf.Write(data)
+		if _, err := buf.Write(data); err != nil {
+			b.Fatal(err)
+		}
 	}
 }
 
@@ -527,7 +535,9 @@ func BenchmarkStandardBytesBufferWrite(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		buf.Write(data)
+		if _, err := buf.Write(data); err != nil {
+			b.Fatal(err)
+		}
 		buf.Reset()
 	}
 }
@@ -535,14 +545,20 @@ func BenchmarkStandardBytesBufferWrite(b *testing.B) {
 func BenchmarkStandardBytesBufferRead(b *testing.B) {
 	buf := &bytes.Buffer{}
 	data := []byte("hello world")
-	_, _ = buf.Write(data)
+	if _, err := buf.Write(data); err != nil {
+		b.Fatal(err)
+	}
 
 	p := make([]byte, len(data))
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		buf.Read(p)
+		if _, err := buf.Read(p); err != nil {
+			b.Fatal(err)
+		}
 		buf.Reset()
-		_, _ = buf.Write(data)
+		if _, err := buf.Write(data); err != nil {
+			b.Fatal(err)
+		}
 	}
 }
 
@@ -554,9 +570,13 @@ func BenchmarkArenaBufferReadFrom(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		buf.ReadFrom(reader)
+		if _, err := buf.ReadFrom(reader); err != nil {
+			b.Fatal(err)
+		}
 		buf.Reset()
-		reader.Seek(0, 0)
+		if _, err := reader.Seek(0, 0); err != nil {
+			b.Fatal(err)
+		}
 	}
 }
 
@@ -567,9 +587,13 @@ func BenchmarkStandardBytesBufferReadFrom(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		buf.ReadFrom(reader)
+		if _, err := buf.ReadFrom(reader); err != nil {
+			b.Fatal(err)
+		}
 		buf.Reset()
-		reader.Seek(0, 0)
+		if _, err := reader.Seek(0, 0); err != nil {
+			b.Fatal(err)
+		}
 	}
 }
 
